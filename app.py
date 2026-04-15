@@ -365,26 +365,25 @@ def optimal_values_section(df):
 def main():
     st.title("My Dashboard")
 
-    df = load_data()  # Load your CSV
+    df = load_data()
 
-    menu = [
-        "Daily (Overall) Overview",
-        "Weekly Overview",
-        "Monthly Overview",
-        "Correlation",
-        "Optimal Values"
-    ]
-    choice = st.sidebar.selectbox("Select a Section", menu)
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+        "每日概览",
+        "每周概览",
+        "月度概览",
+        "相关性",
+        "最优值"
+    ])
 
-    if choice == "Daily (Overall) Overview":
+    with tab1:
         daily_view(df)
-    elif choice == "Weekly Overview":
+    with tab2:
         weekly_overview(df)
-    elif choice == "Monthly Overview":
+    with tab3:
         monthly_overview(df)
-    elif choice == "Correlation":
+    with tab4:
         correlation_section(df)
-    elif choice == "Optimal Values":
+    with tab5:
         optimal_values_section(df)
 
 if __name__ == "__main__":
